@@ -12,5 +12,5 @@ Kho lưu trữ chứa mã nguồn thực nghiệm và các tập dữ liệu ph�
 ## Ghi chú về dữ liệu và mã nguồn
 
 - Ba tệp `crisismmd_damage_*.csv` gồm tổng cộng 3.526 mẫu thuộc 7 sự kiện thiên tai (`california_wildfires`, `hurricane_harvey`, `hurricane_irma`, `hurricane_maria`, `iraq_iran_earthquake`, `mexico_earthquake`, `srilanka_floods`) với các nhãn số nguyên `0`, `1` và `2`.
-- Các tệp hình ảnh tương ứng với cột `image_path` (`data_image/...`) được lưu trữ riêng ngoài kho lưu trữ này do giới hạn dung lượng của GitHub.
+- Các tệp hình ảnh tương ứng với cột `image_path` (`data_image/...`) được lưu trữ riêng ngoài kho lưu trữ này (https://drive.google.com/file/d/1yNnVgqI8lJj7FYJcNOCmXQxlUFth6L0t/view?usp=sharing).
 - Tệp `multimodal_fake_news_detection.py` hiện đang hỗ trợ nạp đặc trưng lưu sẵn hoặc tải trực tiếp cấu hình `informative` của `QCRI/CrisisMMD` từ Hugging Face; có thể điều chỉnh lại đường dẫn đọc CSV/ảnh cục bộ và số lớp đầu ra (`num_classes`) tùy theo kịch bản thực nghiệm.
