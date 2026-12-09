@@ -1,16 +1,16 @@
-# Multimodal Fake News Detection & CrisisMMD Damage Experiments
+# Thực nghiệm Phát hiện Tin giả Đa phương thức & Phân loại Mức độ Thiệt hại (CrisisMMD)
 
-Repository for multimodal classification experiments and data splits related to CrisisMMD and the MDF-FND framework.
+Kho lưu trữ chứa mã nguồn thực nghiệm và các tập dữ liệu phục vụ bài toán phân loại đa phương thức (văn bản và hình ảnh) trên bộ dữ liệu CrisisMMD kết hợp khung mô hình MDF-FND.
 
-## Repository Contents
+## Thành phần trong kho lưu trữ
 
-- `multimodal_fake_news_detection.py`: PyTorch script covering feature extraction (BERT & ResNet-50), MDF-FND model architecture (UEM, GAT, D-S dynamic fusion), baseline comparisons, and evaluation/plotting routines.
-- `crisismmd_damage_train.csv`: Training split (2,468 rows; columns: `event_name`, `tweet_id`, `image_id`, `tweet_text`, `image_path`, `label`).
-- `crisismmd_damage_dev.csv`: Validation/dev split (529 rows).
-- `crisismmd_damage_test.csv`: Test split (529 rows).
+- `multimodal_fake_news_detection.py`: Mã nguồn PyTorch thực hiện trích xuất đặc trưng (BERT & ResNet-50), xây dựng kiến trúc mô hình MDF-FND (UEM, GAT, hợp nhất động Dempster-Shafer), huấn luyện đối chứng với các mô hình cơ sở và vẽ biểu đồ đánh giá.
+- `crisismmd_damage_train.csv`: Tập dữ liệu huấn luyện (2.468 mẫu; gồm các cột: `event_name`, `tweet_id`, `image_id`, `tweet_text`, `image_path`, `label`).
+- `crisismmd_damage_dev.csv`: Tập dữ liệu kiểm định / validation (529 mẫu).
+- `crisismmd_damage_test.csv`: Tập dữ liệu kiểm thử (529 mẫu).
 
-## Dataset Notes
+## Ghi chú về dữ liệu và mã nguồn
 
-- The three `crisismmd_damage_*.csv` files contain 3,526 total records across 7 disaster events (`california_wildfires`, `hurricane_harvey`, `hurricane_irma`, `hurricane_maria`, `iraq_iran_earthquake`, `mexico_earthquake`, `srilanka_floods`) with integer labels `0`, `1`, and `2`.
-- Image files referenced by `image_path` (`data_image/...`) are stored separately rather than inside the CSV files.
-- `multimodal_fake_news_detection.py` currently includes Hugging Face `QCRI/CrisisMMD` (`informative`) loading / feature loading paths and can be adapted to local CSV + image paths and target class counts (`num_classes`) as needed.
+- Ba tệp `crisismmd_damage_*.csv` gồm tổng cộng 3.526 mẫu thuộc 7 sự kiện thiên tai (`california_wildfires`, `hurricane_harvey`, `hurricane_irma`, `hurricane_maria`, `iraq_iran_earthquake`, `mexico_earthquake`, `srilanka_floods`) với các nhãn số nguyên `0`, `1` và `2`.
+- Các tệp hình ảnh tương ứng với cột `image_path` (`data_image/...`) được lưu trữ riêng ngoài kho lưu trữ này do giới hạn dung lượng của GitHub.
+- Tệp `multimodal_fake_news_detection.py` hiện đang hỗ trợ nạp đặc trưng lưu sẵn hoặc tải trực tiếp cấu hình `informative` của `QCRI/CrisisMMD` từ Hugging Face; có thể điều chỉnh lại đường dẫn đọc CSV/ảnh cục bộ và số lớp đầu ra (`num_classes`) tùy theo kịch bản thực nghiệm.
